@@ -1,0 +1,29 @@
+{
+  "name": "health",
+  "version": "1.0.0",
+  "description": "small llm based health help",
+  "license": "ISC",
+  "author": "Dan Baskeyfield",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "seed": "ts-node src/seed.ts",
+    "seed:intake": "ts-node src/seed-intake.ts",
+    "agent": "ts-node src/agents/agent.ts",
+    "agent:openai": "ts-node src/agents/agent-openai.ts",
+    "agent:log-intake": "ts-node src/agents/agent-log-intake.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.107.0",
+    "dotenv": "^17.4.2",
+    "mongoose": "^9.7.3",
+    "openai": "^6.45.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.8.3"
+  }
+}
