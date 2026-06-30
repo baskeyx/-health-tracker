@@ -1,15 +1,34 @@
 import { Schema, model } from 'mongoose';
-import { ACTIVITY_CATEGORIES, SET_SIDES } from '../types/activity';
+import { ACTIVITY_CATEGORIES, SET_SIDES, CONFIDENCE_SCORES } from '../types/activity';
 import type {
   ActivityLog,
   StrengthSet,
   MobilitySet,
   CardioSegment,
   Workout,
+  ActivityConfidence,
+  ActivityEval,
 } from '../types/activity';
 
 // distanceM is a computed virtual — not stored
 type StoredActivityLog = Omit<ActivityLog, 'distanceM'>;
+
+const activityConfidenceSchema = new Schema<ActivityConfidence>(
+  {
+    score: { type: String, enum: CONFIDENCE_SCORES, required: true },
+    comment: { type: String },
+  },
+  { _id: false },
+);
+
+const activityEvalSchema = new Schema<ActivityEval>(
+  {
+    type: { type: String, required: true },
+    evalConfidence: { type: String, enum: CONFIDENCE_SCORES, required: true },
+    evalComment: { type: String, required: true },
+  },
+  { _id: false },
+);
 
 // Combined schema covering both StrengthSet and MobilitySet fields.
 // TypeScript enforces which fields apply per category; Mongoose stores what's provided.
@@ -47,6 +66,8 @@ const activityLogSchema = new Schema<StoredActivityLog>(
     notes: { type: String, default: null },
     sets: { type: [setSchema], default: undefined },
     segments: { type: [cardioSegmentSchema], default: undefined },
+    confidence: { type: activityConfidenceSchema },
+    eval: { type: activityEvalSchema },
   },
   {
     timestamps: true,
