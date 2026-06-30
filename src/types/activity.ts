@@ -1,3 +1,7 @@
+export { CONFIDENCE_SCORES } from './shared';
+import type { ConfidenceScore } from './shared';
+export type { ConfidenceScore };
+
 export const ACTIVITY_CATEGORIES = [
   'strength',
   'cardio',
@@ -39,6 +43,17 @@ export type CardioSegment = {
   speedKmh?: number | null;
 };
 
+export type ActivityConfidence = {
+  score: ConfidenceScore;
+  comment?: string;
+};
+
+export type ActivityEval = {
+  type: string;
+  evalConfidence: ConfidenceScore;
+  evalComment: string;
+};
+
 export type ActivityLog = {
   type: string;
   category: ActivityCategory;
@@ -48,6 +63,8 @@ export type ActivityLog = {
   notes?: string | null;
   sets?: StrengthSet[] | MobilitySet[];
   segments?: CardioSegment[];
+  confidence?: ActivityConfidence;
+  eval?: ActivityEval;
 };
 
 export type Workout = {

@@ -3,6 +3,7 @@ import * as dotenv from 'dotenv';
 import { connect } from '../db';
 import { WorkoutModel } from '../models/activity';
 import { IntakeModel } from '../models/intake';
+import { cleanWorkouts, cleanIntake } from './utils';
 
 dotenv.config();
 
@@ -24,10 +25,10 @@ async function analyseHealth() {
   const prompt = `Here is my recent health and fitness data. Please analyse it and give me personalised insights.
 
 Recent workouts (up to last 7):
-${JSON.stringify(recentWorkouts, null, 2)}
+${JSON.stringify(cleanWorkouts(recentWorkouts), null, 2)}
 
 Recent nutrition intake (up to last 20 entries):
-${JSON.stringify(recentIntake, null, 2)}
+${JSON.stringify(cleanIntake(recentIntake), null, 2)}
 
 Please provide:
 1. A summary of my workout patterns and any trends you notice

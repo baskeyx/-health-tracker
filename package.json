@@ -12,6 +12,7 @@
     "agent": "ts-node src/agents/agent.ts",
     "agent:openai": "ts-node src/agents/agent-openai.ts",
     "agent:log-intake": "ts-node src/agents/agent-log-intake.ts",
+    "agent:log-activity": "ts-node src/agents/agent-log-activity.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {

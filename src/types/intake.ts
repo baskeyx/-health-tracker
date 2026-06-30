@@ -6,7 +6,9 @@ export const INTAKE_TYPES = [
   'drink',
 ] as const;
 
-export const CONFIDENCE_SCORES = ['high', 'medium', 'low'] as const;
+export { CONFIDENCE_SCORES } from './shared';
+import type { ConfidenceScore } from './shared';
+export type { ConfidenceScore };
 
 export const INTAKE_CATEGORIES = ['food', 'drink', 'alcohol'] as const;
 
@@ -15,7 +17,6 @@ export const INTAKE_SOURCES = ['label', 'estimated'] as const;
 export type IntakeType = (typeof INTAKE_TYPES)[number];
 export type IntakeCategory = (typeof INTAKE_CATEGORIES)[number];
 export type IntakeSource = (typeof INTAKE_SOURCES)[number];
-export type ConfidenceScore = (typeof CONFIDENCE_SCORES)[number];
 
 export type ItemConfidence = {
   score: ConfidenceScore;
